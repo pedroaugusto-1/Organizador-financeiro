@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Organizador Financeiro</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="application-name" content="Organizador Financeiro">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Organizador Financeiro">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--surface:#fff;--ink:#172033;--muted:#657187;--line:#dce3ee;--soft:#edf2f8;--primary:#3157c8;--blue:#3478d4;--orange:#e8793d;--gold:#d5a52d;--green:#15966b;--purple:#7457c8;--red:#c44747;--shadow:0 8px 24px rgba(24,42,76,.06)}
+[data-theme="dark"]{color-scheme:dark;--bg:#101827;--surface:#1b2638;--ink:#edf2fb;--muted:#a5b2c7;--line:#344258;--soft:#253349;--primary:#7898ff;--blue:#6199ef;--orange:#f09a68;--gold:#e5bd58;--green:#39bd91;--purple:#a28ae8;--red:#ef8585;--shadow:0 8px 24px rgba(0,0,0,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;padding:22px 16px 40px}main{max-width:1050px;margin:auto}h1{font-size:1.8rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.2rem;margin:0 0 4px}h3{font-size:1rem;margin:0 0 10px}.muted,.lead,.hint{color:var(--muted)}.lead{margin:0 0 18px}.hint{font-size:.85rem;margin:6px 0 0}.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.month{display:flex;gap:8px;align-items:center}.month input{max-width:170px}.theme-box{display:flex;flex-direction:column;gap:6px;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}.theme-box strong{font-size:.78rem;color:var(--muted);font-weight:650}.theme-options{display:flex;gap:5px}.theme-options button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.82rem;cursor:pointer}.theme-options button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:white}.nav,.profile-tabs{display:flex;gap:7px;flex-wrap:wrap;background:var(--soft);padding:5px;border-radius:12px;margin:14px 0}.nav button,.profile-tabs button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer}.nav button[aria-selected=true],.profile-tabs button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #17203318}.panel[hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.card,.section{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.metric .label{font-size:.83rem;color:var(--muted)}.metric .value{font-size:1.5rem;font-weight:750;margin-top:2px}.metric .sub{font-size:.8rem;color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}.field label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 5px}.field input,.field select,.field textarea,input,select,button{font:inherit}.field input,.field select,.field textarea,.month input{width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px}.field input[type=range]{padding:0;accent-color:var(--primary)}.range-head{display:flex;justify-content:space-between;gap:8px}.range-head output{font-weight:700;color:var(--primary)}.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:650}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.allocationbar{height:20px;display:flex;gap:2px;margin:16px 0;border-radius:7px;overflow:hidden;background:var(--soft)}.allocationbar span{min-width:0}.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}.legend-item{display:flex;gap:8px;align-items:center;font-size:.88rem}.dot{width:10px;height:10px;border-radius:3px;flex:none}.small{font-size:.82rem;color:var(--muted)}.progress{height:10px;background:var(--soft);border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;border-radius:20px;background:var(--green)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:650}.empty{padding:18px;text-align:center;color:var(--muted);background:var(--soft);border-radius:10px}.formrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;align-items:end}.formrow .field{min-width:0}.notice{padding:11px 13px;background:#eef4ff;border:1px solid #d8e5ff;border-radius:10px;color:#29477d;font-size:.88rem;margin:12px 0}.status{font-size:.85rem;color:var(--green);min-height:1.3em}.chart{width:190px;height:190px;border-radius:50%;margin:10px auto;background:conic-gradient(var(--blue) 0 50%,var(--orange) 50% 80%,var(--green) 80% 100%);position:relative}.chart:after{content:"";position:absolute;inset:27%;background:var(--surface);border-radius:50%}.chart-wrap{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:18px}.footer{margin-top:20px;font-size:.8rem;color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--soft);font-size:.78rem;color:var(--muted)}.danger-text{color:var(--red)}.investment-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:14px 0}.investment-stat{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.investment-stat .label{font-size:.8rem;color:var(--muted)}.investment-stat .value{font-size:1.25rem;font-weight:750;margin-top:3px}.investment-list{display:grid;gap:10px}.investment-item{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}.investment-item-head{display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}.investment-item h3{margin:0 0 4px}.investment-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin-top:12px}.investment-details div{background:var(--soft);padding:9px;border-radius:9px}.investment-details .label{display:block;font-size:.76rem;color:var(--muted)}.investment-details strong{display:block;margin-top:2px}.investment-positive{color:var(--green)}@media(max-width:600px){body{padding:16px 11px 30px}.chart-wrap{grid-template-columns:1fr}.chart{width:165px;height:165px}.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{padding:9px 6px}.metric .value{font-size:1.3rem}}@media(prefers-reduced-motion:no-preference){.progress span{transition:width .2s}.allocationbar span{transition:flex-basis .2s}} 
+
+@media print{body{background:#fff!important;color:#111!important;padding:0}.nav,.theme-box,.actions button{display:none!important}.panel[hidden]{display:none!important}}
+#financeCalendar .card{overflow-wrap:anywhere}
+
+</style>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+</head>
+<body>
+<main>
+  <div class="topline">
+    <div><h1>Organizador financeiro</h1><p class="lead">Distribua sua renda, acompanhe despesas e observe sua evolução mês a mês.</p></div>
+    <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><button type="button" id="installApp" hidden style="border:0;background:#3157c8;color:#fff;border-radius:10px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer">Instalar aplicativo</button>
+      <div class="theme-box" aria-label="Escolha de tema">
+        <strong>Aparência</strong>
+        <div class="theme-options">
+          <button type="button" id="themeLight" aria-pressed="true">☀ Claro</button>
+          <button type="button" id="themeDark" aria-pressed="false">☾ Escuro</button>
+        </div>
+      </div>
+      <div class="month field"><label for="month">Mês de referência</label><input id="month" type="month"></div>
+    </div>
+  </div>
+  <div class="grid" id="summary"></div>
+  <nav class="nav" aria-label="Seções">
+    <button data-tab="budget" aria-selected="true">Distribuição</button>
+    <button data-tab="expenses" aria-selected="false">Despesas</button>
+    <button data-tab="investments" aria-selected="false">Rendimentos</button>
+    <button data-tab="goals" aria-selected="false">Metas</button>
+    <button data-tab="history" aria-selected="false">Histórico</button>
+    <button data-tab="advanced" aria-selected="false">Painel completo</button>
+  </nav>
+
+  <section id="budget" class="panel">
+    <div class="section">
+      <div class="topline"><div><h2>Distribuição da renda</h2><div class="small">Os controles avançam em intervalos de 0,5%.</div></div><span class="pill" id="savedState">Salvamento automático ativo</span></div>
+      <div class="profile-tabs" role="group" aria-label="Modelo de distribuição">
+        <button id="profile0" aria-pressed="true">Regra 50/30/20</button>
+        <button id="profile1" aria-pressed="false">Com 10% fixos para a igreja</button>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="income">Sua renda mensal (R$)</label><input id="income" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><div class="range-head"><label for="needs">Necessidades</label><output id="needsOut">50%</output></div><input id="needs" type="range" min="0" max="100" step="0.5"></div>
+        <div class="field"><div class="range-head"><label for="wants">Desejos (inclui fundo pra jogos)</label><output id="wantsOut">30%</output></div><input id="wants" type="range" min="0" max="100" step="0.5"></div>
+        <div class="field"><div class="range-head"><label for="games">Fundo pra jogos — parte de Desejos</label><output id="gamesOut">0,5%</output></div><input id="games" type="range" min="0" max="30" step="0.5"></div>
+      </div>
+      <div class="chart-wrap"><div id="allocationChart" class="chart" role="img" aria-label="Gráfico circular da distribuição da renda"></div><div><strong>Distribuição visual</strong><p class="small">O gráfico mostra como a renda total foi dividida entre as categorias.</p><div id="allocationLegend" class="legend"></div></div></div><div id="allocationBar" class="allocationbar" role="img" aria-label="Barra de distribuição da renda"></div>
+      <div id="allocationCards" class="grid"></div>
+      <p id="savingProjection" class="hint"></p>
+      <div class="actions"><button class="btn" id="reset">Restaurar percentuais padrão</button><button class="btn primary" id="saveMonth">Salvar fechamento deste mês</button></div>
+      <p class="hint">O fundo pra jogos é retirado de Desejos. Ele não reduz Necessidades nem Poupar e investir. Os percentuais principais precisam caber no total disponível.</p>
+      <div id="budgetMessage" class="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="expenses" class="panel" hidden>
+    <div class="two">
+      <div class="section">
+        <h2>Registrar despesa</h2><p class="small">Adicione os gastos do mês selecionado.</p>
+        <form id="expenseForm">
+          <div class="controls">
+            <div class="field"><label for="expenseName">Descrição</label><input id="expenseName" maxlength="70" required placeholder="Ex.: conta de energia"></div>
+            <div class="field"><label for="expenseValue">Valor (R$)</label><input id="expenseValue" type="number" min="0.01" step="0.01" required></div>
+            <div class="field"><label for="expenseCategory">Categoria</label><select id="expenseCategory"><option>Necessidades</option><option>Desejos</option><option>Fundo pra jogos</option><option>Igreja</option><option>Poupar e investir</option></select></div>
+            <div class="field"><label for="expenseDate">Data</label><input id="expenseDate" type="date" required></div>
+          </div>
+          <button class="btn primary" type="submit">Adicionar despesa</button>
+        </form>
+      </div>
+      <div class="section"><h2>Resumo das despesas</h2><div id="expenseSummary"></div></div>
+    </div>
+    <div class="section" style="margin-top:14px"><div class="topline"><h2>Despesas registradas</h2><button class="btn" id="exportExpenses">Exportar despesas CSV</button></div><div id="expenseList"></div></div>
+  </section>
+
+
+  <section id="investments" class="panel" hidden>
+    <div class="section">
+      <div class="topline">
+        <div><h2>Rendimentos bancários</h2><p class="small">Cadastre aplicações manualmente e acompanhe uma estimativa do crescimento do saldo.</p></div>
+        <span class="pill">Simulação manual</span>
+      </div>
+      <div class="notice">Os resultados são estimativas brutas. Informe taxas atualizadas por conta própria. Esta ferramenta não consulta bancos nem calcula automaticamente impostos, tarifas, carência ou regras específicas de cada produto.</div>
+      <div class="investment-stats" id="investmentStats"></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="section">
+        <h2>Adicionar aplicação</h2>
+        <p class="small">Cada aplicação é acompanhada separadamente.</p>
+        <form id="investmentForm">
+          <div class="controls">
+            <div class="field"><label for="investmentName">Nome da aplicação</label><input id="investmentName" maxlength="60" required placeholder="Ex.: CDB do banco"></div>
+            <div class="field"><label for="investmentBank">Banco ou instituição</label><input id="investmentBank" maxlength="60" placeholder="Ex.: Nome do banco"></div>
+            <div class="field"><label for="investmentPrincipal">Valor aplicado (R$)</label><input id="investmentPrincipal" type="number" min="0.01" step="0.01" required placeholder="1000,00"></div>
+            <div class="field"><label for="investmentDate">Data da aplicação</label><input id="investmentDate" type="date" required></div>
+            <div class="field"><label for="investmentType">Tipo de taxa</label><select id="investmentType"><option value="fixed">Taxa anual fixa</option><option value="cdi">% do CDI</option></select></div>
+            <div class="field" id="investmentRateWrap"><label for="investmentRate">Taxa anual (%)</label><input id="investmentRate" type="number" min="0" max="1000" step="0.01" required placeholder="Ex.: 10,5"></div>
+            <div class="field" id="investmentCdiWrap" hidden><label for="investmentCdi">CDI anual informado (%)</label><input id="investmentCdi" type="number" min="0" max="100" step="0.01" placeholder="Ex.: 14,5"></div>
+            <div class="field" id="investmentCdiPercentWrap" hidden><label for="investmentCdiPercent">Percentual do CDI (%)</label><input id="investmentCdiPercent" type="number" min="0" max="500" step="0.1" value="100" placeholder="Ex.: 100"></div>
+          </div>
+          <p class="hint">Para aplicações atreladas ao CDI, informe a taxa anual do CDI e o percentual contratado. A simulação usa capitalização diária aproximada com base em 365 dias.</p>
+          <button class="btn primary" type="submit">Adicionar aplicação</button>
+        </form>
+      </div>
+      <div class="section">
+        <h2>Como interpretar</h2>
+        <p class="small">O cálculo considera a taxa informada como uma taxa efetiva anual e estima a evolução diária desde a data inicial até hoje.</p>
+        <ul class="small">
+          <li><strong>Valor aplicado:</strong> capital inicial cadastrado.</li>
+          <li><strong>Saldo estimado:</strong> capital acrescido do rendimento calculado.</li>
+          <li><strong>Rendimento bruto:</strong> diferença entre saldo estimado e valor aplicado.</li>
+          <li><strong>% do CDI:</strong> usa o CDI anual informado multiplicado pelo percentual contratado, como aproximação.</li>
+        </ul>
+        <p class="hint">A simulação não substitui o extrato ou a rentabilidade oficial exibida pela instituição financeira.</p>
+      </div>
+    </div>
+    <div class="section" style="margin-top:14px">
+      <div class="topline"><div><h2>Minhas aplicações</h2><p class="small">Os valores são recalculados quando a página é aberta.</p></div></div>
+      <div id="investmentList" class="investment-list"></div>
+    </div>
+  </section>
+
+  <section id="goals" class="panel" hidden>
+    <div class="two">
+      <div class="section">
+        <h2>Meta de economia</h2><p class="small">Defina um objetivo e atualize quanto já conseguiu guardar.</p>
+        <div class="controls">
+          <div class="field"><label for="goalName">Nome da meta</label><input id="goalName" maxlength="60" placeholder="Ex.: computador novo"></div>
+          <div class="field"><label for="goalTarget">Valor desejado (R$)</label><input id="goalTarget" type="number" min="0.01" step="0.01"></div>
+          <div class="field"><label for="goalCurrent">Quanto já guardou (R$)</label><input id="goalCurrent" type="number" min="0" step="0.01"></div>
+        </div>
+        <button class="btn primary" id="saveGoal">Salvar meta</button>
+      </div>
+      <div class="section"><h2>Progresso da meta</h2><div id="goalDisplay" class="empty">Cadastre uma meta para acompanhar seu progresso.</div></div>
+    </div>
+  </section>
+
+  <section id="history" class="panel" hidden>
+    <div class="section">
+      <div class="topline"><div><h2>Histórico mensal</h2><p class="small">Salve o fechamento para comparar os meses. As despesas são registradas separadamente.</p></div><div class="actions"><button class="btn" id="exportHistory">Exportar histórico CSV</button><button class="btn" id="exportBackup">Baixar backup JSON</button></div></div>
+      <div id="historyTable"></div>
+    </div>
+    <div class="section" style="margin-top:14px"><h2>Comparação mensal</h2><div id="comparison"></div></div>
+    <div class="section" style="margin-top:14px"><h2>Dados e privacidade</h2><p class="small">Os dados ficam neste navegador, neste aparelho. Limpar os dados do navegador pode apagá-los. O backup JSON permite guardar uma cópia.</p><div class="actions"><button class="btn danger" id="clearData">Apagar todos os dados salvos</button></div></div>
+  </section>
+  <p class="footer">Os cálculos são feitos localmente no navegador. Este organizador é uma ferramenta de controle pessoal, não uma recomendação de investimento. Valores de poupança são projeções sem rendimentos. Rendimentos bancários são estimativas brutas com taxas cadastradas manualmente.</p>
+
+  <section id="advanced" class="panel" hidden>
+    <div class="grid">
+      <div class="section">
+        <div class="topline"><div><h2>Painel de patrimônio</h2><p class="small">Visão consolidada das metas, reservas e aplicações cadastradas.</p></div><button class="btn" id="printReport">Gerar relatório / PDF</button></div>
+        <div id="netWorth" class="investment-stats"></div>
+      </div>
+      <div class="section">
+        <h2>Gráfico interativo de despesas</h2>
+        <p class="small">Selecione o período para visualizar os gastos por categoria.</p>
+        <div class="field"><label for="chartPeriod">Período</label><select id="chartPeriod"><option value="current">Mês selecionado</option><option value="all">Todos os meses</option></select></div>
+        <div id="interactiveChart" class="chart-wrap" style="align-items:flex-start"></div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="section">
+        <h2>Metas e reservas</h2>
+        <p class="small">Cadastre diferentes objetivos e acompanhe cada reserva separadamente.</p>
+        <form id="multiGoalForm">
+          <div class="controls">
+            <div class="field"><label for="multiGoalName">Nome</label><input id="multiGoalName" maxlength="60" required placeholder="Ex.: Reserva de emergência"></div>
+            <div class="field"><label for="multiGoalTarget">Valor desejado (R$)</label><input id="multiGoalTarget" type="number" min="0.01" step="0.01" required></div>
+            <div class="field"><label for="multiGoalCurrent">Valor já guardado (R$)</label><input id="multiGoalCurrent" type="number" min="0" step="0.01" value="0" required></div>
+          </div>
+          <button class="btn primary" type="submit">Adicionar meta ou reserva</button>
+        </form>
+        <div id="multiGoalList" style="margin-top:12px"></div>
+      </div>
+      <div class="section">
+        <h2>Previsão de rendimentos</h2>
+        <p class="small">Projeção ilustrativa usando as taxas já cadastradas nas aplicações.</p>
+        <div id="earningsForecast"></div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="section">
+        <h2>Categorias personalizadas</h2>
+        <p class="small">Crie categorias para organizar os próximos lançamentos.</p>
+        <form id="customCategoryForm" class="controls">
+          <div class="field"><label for="customCategoryName">Nome da categoria</label><input id="customCategoryName" maxlength="35" required placeholder="Ex.: Estudos"></div>
+          <button class="btn primary" type="submit">Adicionar categoria</button>
+        </form>
+        <div id="customCategoryList"></div>
+      </div>
+      <div class="section">
+        <h2>Despesas recorrentes</h2>
+        <p class="small">Cadastre contas mensais. Ao abrir o organizador, elas serão lançadas uma vez em cada mês devido.</p>
+        <form id="recurringForm">
+          <div class="controls">
+            <div class="field"><label for="recurringName">Descrição</label><input id="recurringName" maxlength="70" required placeholder="Ex.: Internet"></div>
+            <div class="field"><label for="recurringValue">Valor (R$)</label><input id="recurringValue" type="number" min="0.01" step="0.01" required></div>
+            <div class="field"><label for="recurringCategory">Categoria</label><select id="recurringCategory"></select></div>
+            <div class="field"><label for="recurringDay">Dia do mês</label><input id="recurringDay" type="number" min="1" max="31" value="5" required></div>
+          </div>
+          <button class="btn primary" type="submit">Cadastrar recorrência</button>
+        </form>
+        <div id="recurringList" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div class="section" style="margin-top:14px">
+      <h2>Calendário financeiro</h2>
+      <p class="small">Visualize despesas e vencimentos recorrentes no mês selecionado.</p>
+      <div id="financeCalendar"></div>
+    </div>
+    <div class="section" style="margin-top:14px">
+      <h2>Alertas de orçamento</h2>
+      <div id="budgetAlerts"></div>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){
+"use strict";
+const KEY="organizadorFinanceiroCompleto_v1";
+const $=id=>document.getElementById(id);
+const money=v=>(Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct=v=>(Number(v)||0).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+const today=new Date(), monthNow=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");
+const colors={church:"#7457c8",needs:"#3478d4",wants:"#e8793d",games:"#d5a52d",save:"#15966b"};
+const defaults=()=>({profile:0,profiles:[{income:1000,needs:50,wants:30,games:.5},{income:1000,needs:45,wants:25,games:.5}],month:monthNow,expenses:{},history:{},goal:{name:"",target:0,current:0},investments:[],goals:[],customCategories:[],recurring:[]});
+let state=load(),activeProfile=state.profile||0;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||typeof x!=="object")return defaults();const d=defaults();return {...d,...x,profiles:d.profiles.map((p,i)=>({...p,...(x.profiles?.[i]||{})})),expenses:x.expenses||{},history:x.history||{},goal:{...d.goal,...(x.goal||{})},investments:Array.isArray(x.investments)?x.investments:[],goals:Array.isArray(x.goals)?x.goals:[],customCategories:Array.isArray(x.customCategories)?x.customCategories:[],recurring:Array.isArray(x.recurring)?x.recurring:[]}}catch(e){return defaults()}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));$("savedState").textContent="Salvo neste navegador"}catch(e){$("savedState").textContent="Não foi possível salvar automaticamente"}}
+function profile(){return state.profiles[activeProfile]}
+function calc(){const p=profile(),fixed=activeProfile===1?10:0,available=100-fixed,n=+p.needs||0,w=+p.wants||0,g=Math.min(+p.games||0,w),left=available-n-w;return {income:Math.max(0,+p.income||0),fixed,available,needs:n,wants:w,games:g,wantsOther:w-g,saving:left,church:fixed,valid:n+w<=available+.000001}}
+function currentExpenses(){return state.expenses[state.month]||(state.expenses[state.month]=[])}
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function allocation(){const c=calc(),parts=[];if(c.fixed)parts.push(["Igreja",c.fixed,colors.church]);parts.push(["Necessidades",c.needs,colors.needs],["Desejos (fora jogos)",c.wantsOther,colors.wants],["Fundo pra jogos",c.games,colors.games],["Poupar e investir",Math.max(0,c.saving),colors.save]);$("needsOut").textContent=pct(c.needs);$("wantsOut").textContent=pct(c.wants);$("gamesOut").textContent=pct(c.games);$("games").max=c.wants;
+let cursor=0;const stops=parts.map(x=>{const start=cursor;cursor+=x[1];return `${x[2]} ${start}% ${cursor}%`}).join(",");
+$("allocationChart").style.background=`conic-gradient(${stops})`;
+$("allocationChart").setAttribute("aria-label","Distribuição: "+parts.map(x=>x[0]+" "+pct(x[1])).join(", "));
+$("allocationBar").innerHTML=parts.map(x=>`<span title="${x[0]}: ${pct(x[1])}" style="flex:${x[1]} 1 0;background:${x[2]}"></span>`).join("");
+$("allocationLegend").innerHTML=parts.map(x=>`<div class="legend-item"><i class="dot" style="background:${x[2]}"></i>${x[0]} — ${pct(x[1])}</div>`).join("");
+$("allocationCards").innerHTML=parts.map(x=>`<div class="card metric"><div class="label">${x[0]}</div><div class="value">${money(c.income*x[1]/100)}</div><div class="sub">${pct(x[1])} da renda</div></div>`).join("");
+$("savingProjection").textContent=`Você poderá separar ${money(c.income*c.saving/100)} por mês. Mantendo esse valor, em 12 meses serão ${money(c.income*c.saving/100*12)}, sem contar rendimentos.`;
+$("budgetMessage").textContent=c.valid?"Distribuição equilibrada.":"A soma de Necessidades e Desejos ultrapassa o percentual disponível.";
+$("saveMonth").disabled=!c.valid;renderSummary()}
+function renderSummary(){const c=calc(),spent=currentExpenses().reduce((s,e)=>s+e.value,0);$("summary").innerHTML=[["Renda mensal",money(c.income),"Valor informado"],["Distribuído",money(c.income*(c.fixed+c.needs+c.wants+c.saving)/100),"Inclui a reserva para jogos"],["Poupar e investir",money(c.income*c.saving/100),"Projeção deste mês"],["Despesas registradas",money(spent),"Lançamentos do mês"],["Rendimento bruto estimado",money((state.investments||[]).reduce((s,x)=>s+investmentProjection(x).earnings,0)),"Aplicações cadastradas"]].map(x=>`<div class="card metric"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join("")}
+function syncInputs(){const p=profile();$("income").value=p.income;$("needs").value=p.needs;$("wants").value=p.wants;$("games").value=p.games;$("profile0").setAttribute("aria-pressed",String(activeProfile===0));$("profile1").setAttribute("aria-pressed",String(activeProfile===1));allocation()}
+function changeProfile(i){activeProfile=i;state.profile=i;syncInputs();persist()}
+function clampDistribution(changed){const p=profile(),max=100-(activeProfile===1?10:0);p.needs=Math.max(0,Math.min(100,+p.needs||0));p.wants=Math.max(0,Math.min(max,+p.wants||0));if(p.needs+p.wants>max){if(changed==="needs")p.wants=Math.max(0,max-p.needs);else p.needs=Math.max(0,max-p.wants)}p.games=Math.max(0,Math.min(+p.games||0,p.wants));p.needs=Math.round(p.needs*2)/2;p.wants=Math.round(p.wants*2)/2;p.games=Math.round(p.games*2)/2}
+function saveSnapshot(){const c=calc();if(!c.valid)return;state.history[state.month]={month:state.month,profile:activeProfile,income:c.income,fixed:c.fixed,needs:c.needs,wants:c.wants,games:c.games,wantsOther:c.wantsOther,saving:c.saving,expenses:currentExpenses().reduce((s,e)=>s+e.value,0),investmentEarnings:(state.investments||[]).reduce((s,x)=>s+investmentProjection(x).earnings,0),savedAt:new Date().toISOString()};persist();renderHistory();$("budgetMessage").textContent="Fechamento mensal salvo no histórico."}
+function renderExpenses(){const es=currentExpenses(),c=calc(),cats=["Necessidades","Desejos","Fundo pra jogos","Igreja","Poupar e investir"];const budgets={"Necessidades":c.income*c.needs/100,"Desejos":c.income*c.wantsOther/100,"Fundo pra jogos":c.income*c.games/100,"Igreja":c.income*c.fixed/100,"Poupar e investir":c.income*c.saving/100};$("expenseSummary").innerHTML=cats.map(cat=>{const used=es.filter(e=>e.category===cat).reduce((s,e)=>s+e.value,0),b=budgets[cat],ratio=b?Math.min(100,used/b*100):used?100:0;return `<div style="margin:12px 0"><div class="topline"><strong>${cat}</strong><span class="small">${money(used)} / ${money(b)}</span></div><div class="progress"><span style="width:${ratio}%;background:${used>b?"var(--red)":"var(--green)"}"></span></div><div class="small">${b&&used>b?"Acima do valor planejado":b?money(Math.max(0,b-used))+" restantes":used?"Sem orçamento definido":"Nenhuma despesa"}</div></div>`}).join("");
+$("expenseList").innerHTML=es.length?`<div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Ações</th></tr></thead><tbody>${es.map((e,i)=>`<tr><td>${safeText(e.date)}</td><td>${safeText(e.name)}</td><td>${safeText(e.category)}</td><td>${money(e.value)}</td><td><div class="actions"><button class="btn" data-edit-expense="${i}" type="button">Editar</button><button class="btn danger" data-delete-expense="${i}" aria-label="Excluir despesa">Excluir</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Nenhuma despesa registrada neste mês.</div>';renderSummary()}
+
+function investmentProjection(item){
+  const start=new Date(item.date+"T00:00:00");
+  const now=new Date();now.setHours(0,0,0,0);
+  const days=Math.max(0,Math.floor((now-start)/86400000));
+  let annual=Number(item.rate)||0;
+  if(item.type==="cdi"){
+    const cdi=Number(item.cdi)||0,percent=Number(item.cdiPercent)||0;
+    const dailyCdi=Math.pow(1+cdi/100,1/365)-1;
+    const dailyRate=dailyCdi*(percent/100);
+    const balance=(Number(item.principal)||0)*Math.pow(1+dailyRate,days);
+    return {days,balance,earnings:balance-(Number(item.principal)||0),annualApprox:(Math.pow(1+dailyRate,365)-1)*100};
+  }
+  const dailyRate=Math.pow(1+annual/100,1/365)-1;
+  const balance=(Number(item.principal)||0)*Math.pow(1+dailyRate,days);
+  return {days,balance,earnings:balance-(Number(item.principal)||0),annualApprox:annual};
+}
+function renderInvestments(){
+  const items=state.investments||[];
+  const rows=items.map(item=>({item,calc:investmentProjection(item)}));
+  const principal=rows.reduce((s,r)=>s+(Number(r.item.principal)||0),0);
+  const balance=rows.reduce((s,r)=>s+r.calc.balance,0);
+  const earnings=balance-principal;
+  $("investmentStats").innerHTML=[
+    ["Total aplicado",money(principal),"Soma dos capitais cadastrados"],
+    ["Saldo estimado",money(balance),"Capital + rendimento bruto"],
+    ["Rendimento bruto",money(earnings),earnings>=0?"Acumulado estimado":"Variação estimada"]
+  ].map(x=>`<div class="investment-stat"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="small">${x[2]}</div></div>`).join("");
+  $("investmentList").innerHTML=rows.length?rows.map(({item,calc},index)=>{
+    const rateText=item.type==="cdi"?`${Number(item.cdiPercent)||0}% do CDI (${Number(item.cdi)||0}% a.a. informado)`:`${Number(item.rate)||0}% a.a.`;
+    return `<article class="investment-item">
+      <div class="investment-item-head"><div><h3>${safeText(item.name)}</h3><div class="small">${safeText(item.bank||"Instituição não informada")} · ${rateText}</div></div><button class="btn danger" type="button" data-delete-investment="${index}">Excluir</button></div>
+      <div class="investment-details">
+        <div><span class="label">Valor aplicado</span><strong>${money(item.principal)}</strong></div>
+        <div><span class="label">Saldo estimado</span><strong>${money(calc.balance)}</strong></div>
+        <div><span class="label">Rendimento bruto</span><strong class="investment-positive">${money(calc.earnings)}</strong></div>
+        <div><span class="label">Tempo decorrido</span><strong>${calc.days} dia(s)</strong></div>
+        <div><span class="label">Data inicial</span><strong>${safeText(item.date)}</strong></div>
+      </div>
+    </article>`;
+  }).join(""):'<div class="empty">Nenhuma aplicação cadastrada. Use o formulário acima para adicionar a primeira.</div>';
+  renderSummary();
+}
+
+function renderGoal(){const g=state.goal;if(!g.target){$("goalDisplay").textContent="Cadastre uma meta para acompanhar seu progresso.";return}const progress=Math.min(100,g.current/g.target*100);$("goalDisplay").innerHTML=`<h3>${safeText(g.name||"Minha meta")}</h3><div class="value" style="font-size:1.5rem;font-weight:750">${money(g.current)} <span class="small">de ${money(g.target)}</span></div><div class="progress"><span style="width:${progress}%"></span></div><p class="small">${pct(progress)} concluídos · faltam ${money(Math.max(0,g.target-g.current))}</p>`}
+function renderHistory(){const rows=Object.values(state.history).sort((a,b)=>a.month.localeCompare(b.month));$("historyTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Mês</th><th>Renda</th><th>Necessidades</th><th>Desejos</th><th>Jogos</th><th>Poupança</th><th>Despesas</th><th>Rendimentos brutos</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.month}</td><td>${money(r.income)}</td><td>${money(r.income*r.needs/100)}</td><td>${money(r.income*r.wantsOther/100)}</td><td>${money(r.income*r.games/100)}</td><td>${money(r.income*r.saving/100)}</td><td>${money(r.expenses||0)}</td><td>${money(r.investmentEarnings||0)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Ainda não há fechamentos salvos. Use “Salvar fechamento deste mês” na aba Distribuição.</div>';
+const last=rows.slice(-2);$("comparison").innerHTML=last.length<2?'<div class="empty">Salve pelo menos dois meses para comparar os resultados.</div>':(()=>{const a=last[0],b=last[1],diff=b.income-a.income;return `<div class="grid">${[["Renda",a.income,b.income],["Poupança prevista",a.income*a.saving/100,b.income*b.saving/100],["Despesas",a.expenses||0,b.expenses||0]].map(x=>`<div class="card"><div class="label">${x[0]}</div><div>${x[1]===0?"—":money(x[1])} <span class="small">→</span> <strong>${money(x[2])}</strong></div><div class="small">${x[2]-x[1]>=0?"+":""}${money(x[2]-x[1])} em relação ao mês anterior</div></div>`).join("")}</div>`})()}
+function csvDownload(name,rows){const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});download(name,blob)}
+function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+function allCategories(){return ["Necessidades","Desejos","Fundo pra jogos","Igreja","Poupar e investir",...(state.customCategories||[])];}
+function refreshCategorySelects(){
+  ["expenseCategory","recurringCategory"].forEach(id=>{
+    const el=$(id); if(!el)return; const old=el.value;
+    el.innerHTML=allCategories().map(c=>`<option>${safeText(c)}</option>`).join("");
+    if(allCategories().includes(old))el.value=old;
+  });
+}
+function renderAdvanced(){
+  const all=Object.values(state.expenses||{}).flat(), current=currentExpenses();
+  const spent=all.reduce((s,e)=>s+(+e.value||0),0);
+  const invested=(state.investments||[]).reduce((s,x)=>s+(investmentProjection(x).balance||0),0);
+  const goals=(state.goals||[]).reduce((s,g)=>s+(+g.current||0),0)+(+state.goal.current||0);
+  const reserve=goals+invested;
+  $("netWorth").innerHTML=[
+    ["Aplicações estimadas",money(invested)],
+    ["Metas e reservas",money(goals)],
+    ["Despesas registradas",money(spent)],
+    ["Patrimônio acompanhado",money(reserve)]
+  ].map(x=>`<div class="card metric"><div class="label">${x[0]}</div><div class="value">${x[1]}</div></div>`).join("");
+  const selected=$("chartPeriod")?.value||"current";
+  const expenses=selected==="all"?all:current;
+  const totals={}; expenses.forEach(e=>totals[e.category]=(totals[e.category]||0)+(+e.value||0));
+  const pairs=Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+  $("interactiveChart").innerHTML=pairs.length?`<div style="width:100%">${pairs.map(([name,val])=>`<div style="margin:10px 0"><div class="topline"><strong>${safeText(name)}</strong><span>${money(val)}</span></div><div class="progress"><span style="width:${Math.max(1, val/Math.max(...pairs.map(x=>x[1]))*100)}%;background:var(--blue)"></span></div></div>`).join("")}</div>`:'<div class="empty">Ainda não há despesas para montar o gráfico.</div>';
+  $("multiGoalList").innerHTML=(state.goals||[]).length?state.goals.map((g,i)=>{const p=Math.min(100,100*g.current/g.target);return `<div class="card" style="margin:8px 0"><div class="topline"><strong>${safeText(g.name)}</strong><button class="btn danger" data-delete-goal="${i}" type="button">Excluir</button></div><div>${money(g.current)} de ${money(g.target)}</div><div class="progress"><span style="width:${p}%"></span></div><div class="small">${pct(p)} concluídos · faltam ${money(Math.max(0,g.target-g.current))}</div></div>`}).join(""):'<div class="empty">Nenhuma meta ou reserva adicional cadastrada.</div>';
+  $("earningsForecast").innerHTML=(state.investments||[]).length?state.investments.map(x=>{const p=investmentProjection(x),rate=x.type==="cdi"?(+x.cdi||0)*(+x.cdiPercent||0)/100:(+x.rate||0);const future=x.principal*Math.pow(1+rate/100,1);return `<div style="margin:10px 0"><strong>${safeText(x.name)}</strong><div class="small">Saldo atual estimado: ${money(p.balance)} · em 12 meses, sem novos depósitos: ${money(future)}</div></div>`}).join(""):'<div class="empty">Cadastre aplicações na aba Rendimentos para ver previsões.</div>';
+  $("customCategoryList").innerHTML=(state.customCategories||[]).map((c,i)=>`<div class="topline" style="margin:7px 0"><span>${safeText(c)}</span><button class="btn danger" type="button" data-delete-category="${i}">Excluir</button></div>`).join("")||'<div class="small">Nenhuma categoria personalizada.</div>';
+  $("recurringList").innerHTML=(state.recurring||[]).map((r,i)=>`<div class="topline" style="margin:8px 0"><span><strong>${safeText(r.name)}</strong><span class="small"> · ${money(r.value)} · dia ${r.day} · ${safeText(r.category)}</span></span><button class="btn danger" type="button" data-delete-recurring="${i}">Excluir</button></div>`).join("")||'<div class="small">Nenhuma despesa recorrente cadastrada.</div>';
+  renderCalendar(); renderAlerts();
+}
+function renderCalendar(){
+  const [y,m]=state.month.split("-").map(Number),days=new Date(y,m,0).getDate(),first=new Date(y,m-1,1).getDay();
+  const events=currentExpenses().map(e=>({day:+e.date.slice(8,10),label:e.name,value:e.value,kind:"Despesa"}));
+  (state.recurring||[]).forEach(r=>{const d=Math.min(+r.day,days);events.push({day:d,label:r.name,value:r.value,kind:"Vencimento"});});
+  let cells="";for(let i=0;i<first;i++)cells+='<div></div>';
+  for(let d=1;d<=days;d++){const ev=events.filter(e=>e.day===d);cells+=`<div class="card" style="min-height:76px;padding:7px"><strong>${d}</strong>${ev.map(e=>`<div class="small" title="${safeText(e.label)}">${e.kind==="Vencimento"?"◷":"•"} ${safeText(e.label)}<br>${money(e.value)}</div>`).join("")}</div>`;}
+  $("financeCalendar").innerHTML=`<div class="small" style="margin-bottom:8px">Domingo · Segunda · Terça · Quarta · Quinta · Sexta · Sábado</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px">${cells}</div>`;
+}
+function renderAlerts(){
+  const c=calc(),es=currentExpenses(),budgets={"Necessidades":c.income*c.needs/100,"Desejos":c.income*c.wantsOther/100,"Fundo pra jogos":c.income*c.games/100,"Igreja":c.income*c.fixed/100,"Poupar e investir":c.income*c.saving/100};
+  const alerts=Object.entries(budgets).map(([cat,b])=>{const used=es.filter(e=>e.category===cat).reduce((s,e)=>s+e.value,0);return {cat,b,used,p:b?used/b*100:used?100:0}}).filter(x=>x.p>=80);
+  $("budgetAlerts").innerHTML=alerts.length?alerts.map(x=>`<div class="notice" style="margin:8px 0"><strong>${safeText(x.cat)}:</strong> ${pct(x.p)} do orçamento utilizado (${money(x.used)} de ${money(x.b)}). ${x.p>=100?"Orçamento ultrapassado.":"Atenção: orçamento próximo do limite."}</div>`).join(""):'<div class="empty">Nenhuma categoria atingiu 80% do orçamento neste mês.</div>';
+}
+function applyRecurringForMonth(){
+  const [y,m]=state.month.split("-").map(Number),days=new Date(y,m,0).getDate(),list=currentExpenses();
+  (state.recurring||[]).forEach(r=>{
+    const day=String(Math.min(+r.day,days)).padStart(2,"0"),date=`${state.month}-${day}`;
+    const exists=list.some(e=>e.recurringId===r.id&&e.date===date);
+    if(!exists)list.push({name:r.name,value:+r.value,category:r.category,date,recurringId:r.id});
+  });
+}
+function editExpense(index){
+  const e=currentExpenses()[index];if(!e)return;
+  const name=prompt("Descrição:",e.name);if(name===null)return;
+  const value=prompt("Valor (R$):",String(e.value).replace(".",","));if(value===null)return;
+  const num=Number(value.replace(",","."));
+  const date=prompt("Data (AAAA-MM-DD):",e.date);if(date===null)return;
+  const category=prompt("Categoria:",e.category);if(category===null)return;
+  if(!name.trim()||!(num>0)||! /^\d{4}-\d{2}-\d{2}$/.test(date)||!allCategories().includes(category)){alert("Dados inválidos. Confira descrição, valor, data e categoria.");return;}
+  currentExpenses()[index]={...e,name:name.trim(),value:Math.round(num*100)/100,date,category};persist();renderExpenses();renderAdvanced();
+}
+function printFinancialReport(){
+  renderAdvanced();
+  const w=window.open("","_blank");if(!w){alert("O navegador bloqueou a janela do relatório. Permita pop-ups para este arquivo.");return;}
+  const title="Relatório financeiro — "+state.month;
+  w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${title}</title><style>body{font:14px Arial;padding:28px;color:#172033}h1{font-size:22px}.box{border:1px solid #ccd3df;border-radius:8px;padding:12px;margin:10px 0}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}@media print{button{display:none}}</style><h1>${title}</h1><p>Gerado em ${new Date().toLocaleString("pt-BR")}</p><div class="box"><h2>Resumo</h2>${$("netWorth").innerText}</div><div class="box"><h2>Despesas</h2>${$("expenseList").innerText||"Sem despesas no mês selecionado."}</div><div class="box"><h2>Metas e reservas</h2>${$("multiGoalList").innerText||"Sem metas adicionais."}</div><button onclick="window.print()">Imprimir / Salvar como PDF</button></html>`);
+  w.document.close();
+}
+function handleAdvancedClick(e){
+  const b=e.target.closest("button");if(!b)return;
+  for(const [attr,key,arr] of [["data-delete-goal","goals","goals"],["data-delete-category","customCategories","customCategories"],["data-delete-recurring","recurring","recurring"]]){
+    if(b.hasAttribute(attr)){const i=+b.getAttribute(attr);if(confirm("Excluir este item?")){state[key].splice(i,1);persist();refreshCategorySelects();renderAdvanced()}return;}
+  }
+  if(b.hasAttribute("data-edit-expense")){editExpense(+b.dataset.editExpense);return;}
+}
+
+function applyTheme(theme){
+  const chosen=theme==="dark"?"dark":"light";
+  document.documentElement.dataset.theme=chosen;
+  $("themeLight").setAttribute("aria-pressed",String(chosen==="light"));
+  $("themeDark").setAttribute("aria-pressed",String(chosen==="dark"));
+  try{localStorage.setItem("organizadorFinanceiroTema",chosen)}catch(e){}
+}
+function init(){
+let savedTheme="light";try{savedTheme=localStorage.getItem("organizadorFinanceiroTema")||"light"}catch(e){}
+applyTheme(savedTheme);
+$("themeLight").addEventListener("click",()=>applyTheme("light"));
+$("themeDark").addEventListener("click",()=>applyTheme("dark"));
+$("month").value=state.month;$("expenseDate").value=today.toISOString().slice(0,10);$("investmentDate").value=today.toISOString().slice(0,10);
+$("month").addEventListener("change",()=>{if(!$("month").value)return;state.month=$("month").value;$("expenseDate").value=state.month+"-01";applyRecurringForMonth();persist();renderExpenses();renderHistory();renderAdvanced();});
+$("profile0").onclick=()=>changeProfile(0);$("profile1").onclick=()=>changeProfile(1);
+$("income").addEventListener("input",()=>{profile().income=Math.max(0,Number($("income").value)||0);allocation();persist()});
+["needs","wants","games"].forEach(id=>$(id).addEventListener("input",()=>{const p=profile();p.needs=+$("needs").value;p.wants=+$("wants").value;p.games=+$("games").value;clampDistribution(id);syncInputs();persist()}));
+$("reset").onclick=()=>{if(!confirm("Restaurar os percentuais padrão deste modelo? O histórico e as despesas serão mantidos."))return;const d=defaults().profiles[activeProfile];state.profiles[activeProfile]={...d};syncInputs();persist()};
+$("saveMonth").onclick=saveSnapshot;
+$("investmentType").addEventListener("change",()=>{const cdi=$("investmentType").value==="cdi";$("investmentRateWrap").hidden=cdi;$("investmentCdiWrap").hidden=!cdi;$("investmentCdiPercentWrap").hidden=!cdi;$("investmentRate").required=!cdi;$("investmentCdi").required=cdi;$("investmentCdiPercent").required=cdi});
+$("investmentForm").addEventListener("submit",e=>{e.preventDefault();const type=$("investmentType").value,name=$("investmentName").value.trim(),bank=$("investmentBank").value.trim(),principal=Number($("investmentPrincipal").value),date=$("investmentDate").value,rate=Number($("investmentRate").value),cdi=Number($("investmentCdi").value),cdiPercent=Number($("investmentCdiPercent").value);if(!name||!(principal>0)||!date||date>today.toISOString().slice(0,10)||(type==="fixed"&&(!(rate>=0)||rate>1000))||(type==="cdi"&&(!(cdi>=0)||!(cdiPercent>=0)||cdi>100||cdiPercent>500))){alert("Confira os dados da aplicação. A data não pode ser futura e os valores precisam ser válidos.");return}state.investments.push({id:Date.now()+"-"+Math.random().toString(16).slice(2),name,bank,principal:Math.round(principal*100)/100,date,type,rate,cdi,cdiPercent});persist();$("investmentForm").reset();$("investmentDate").value=today.toISOString().slice(0,10);$("investmentType").value="fixed";$("investmentRateWrap").hidden=false;$("investmentCdiWrap").hidden=true;$("investmentCdiPercentWrap").hidden=true;$("investmentRate").required=true;$("investmentCdi").required=false;$("investmentCdiPercent").required=false;$("investmentCdiPercent").value="100";renderInvestments()});
+$("investmentList").addEventListener("click",e=>{const b=e.target.closest("[data-delete-investment]");if(!b)return;const i=Number(b.dataset.deleteInvestment);if(Number.isInteger(i)&&i>=0&&i<state.investments.length&&confirm("Excluir esta aplicação cadastrada?")){state.investments.splice(i,1);persist();renderInvestments()}});
+$("expenseForm").addEventListener("submit",e=>{e.preventDefault();const name=$("expenseName").value.trim(),value=Number($("expenseValue").value),date=$("expenseDate").value,category=$("expenseCategory").value;if(!name||!(value>0)||!date){alert("Preencha descrição, valor e data corretamente.");return}currentExpenses().push({id:Date.now()+"-"+Math.random().toString(16).slice(2),name,value:Math.round(value*100)/100,date,category});persist();$("expenseForm").reset();$("expenseDate").value=today.toISOString().slice(0,10);renderExpenses();renderAdvanced()});
+$("expenseList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-expense]");if(edit){editExpense(+edit.dataset.editExpense);return}const b=e.target.closest("[data-delete-expense]");if(!b)return;const i=+b.dataset.deleteExpense;if(confirm("Excluir esta despesa?")){currentExpenses().splice(i,1);persist();renderExpenses();renderAdvanced()}});
+$("exportExpenses").onclick=()=>csvDownload("despesas-"+state.month+".csv",[["Data","Descrição","Categoria","Valor"],...currentExpenses().map(e=>[e.date,e.name,e.category,e.value.toFixed(2).replace(".",",")])]);
+$("saveGoal").onclick=()=>{const target=Number($("goalTarget").value),current=Number($("goalCurrent").value);if(!(target>0)||current<0){alert("Informe uma meta válida e um valor guardado igual ou maior que zero.");return}state.goal={name:$("goalName").value.trim(),target,current};persist();renderGoal()};
+$("goalName").value=state.goal.name;$("goalTarget").value=state.goal.target||"";$("goalCurrent").value=state.goal.current||"";
+$("exportHistory").onclick=()=>{const rows=Object.values(state.history).sort((a,b)=>a.month.localeCompare(b.month));csvDownload("historico-financeiro.csv",[["Mês","Perfil","Renda","Igreja %","Necessidades %","Desejos %","Jogos %","Poupança %","Despesas","Rendimentos brutos"],...rows.map(r=>[r.month,r.profile===1?"Com igreja":"50/30/20",r.income,r.fixed,r.needs,r.wants,r.games,r.saving,r.expenses||0,r.investmentEarnings||0])])};
+$("exportBackup").onclick=()=>download("backup-organizador-financeiro.json",new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+
+$("chartPeriod").addEventListener("change",renderAdvanced);
+$("printReport").onclick=printFinancialReport;
+$("advanced").addEventListener("click",handleAdvancedClick);
+$("multiGoalForm").addEventListener("submit",e=>{e.preventDefault();const name=$("multiGoalName").value.trim(),target=+$("multiGoalTarget").value,current=+$("multiGoalCurrent").value;if(!name||!(target>0)||current<0){alert("Confira os dados da meta.");return}state.goals.push({id:Date.now()+"",name,target,current});persist();$("multiGoalForm").reset();renderAdvanced()});
+$("customCategoryForm").addEventListener("submit",e=>{e.preventDefault();const name=$("customCategoryName").value.trim();if(!name||allCategories().some(x=>x.toLowerCase()===name.toLowerCase())){alert("Informe um nome novo para a categoria.");return}state.customCategories.push(name);persist();$("customCategoryForm").reset();refreshCategorySelects();renderAdvanced()});
+$("recurringForm").addEventListener("submit",e=>{e.preventDefault();const name=$("recurringName").value.trim(),value=+$("recurringValue").value,category=$("recurringCategory").value,day=+$("recurringDay").value;if(!name||!(value>0)||day<1||day>31){alert("Confira os dados da recorrência.");return}state.recurring.push({id:Date.now()+"-"+Math.random().toString(16).slice(2),name,value,category,day});persist();$("recurringForm").reset();$("recurringDay").value=5;applyRecurringForMonth();refreshCategorySelects();renderExpenses();renderAdvanced()});
+
+$("clearData").onclick=()=>{if(confirm("Isso apagará configurações, despesas, metas e histórico salvos neste navegador. Deseja continuar?")){localStorage.removeItem(KEY);state=defaults();activeProfile=0;$("month").value=state.month;$("goalName").value="";$("goalTarget").value="";$("goalCurrent").value="";syncInputs();renderExpenses();renderGoal();renderHistory();persist()}};
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!==b.dataset.tab);if(b.dataset.tab==="expenses")renderExpenses();if(b.dataset.tab==="investments")renderInvestments();if(b.dataset.tab==="goals")renderGoal();if(b.dataset.tab==="history")renderHistory();if(b.dataset.tab==="advanced")renderAdvanced()}));
+refreshCategorySelects();applyRecurringForMonth();syncInputs();renderExpenses();renderInvestments();renderGoal();renderHistory();renderAdvanced();persist();
+}
+init();
+
+// Recursos PWA: instalação e cache offline do aplicativo.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.warn("Não foi possível registrar o modo offline:", error));
+  });
+}
+
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installApp");
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installButton) installButton.hidden = false;
+});
+
+if (installButton) {
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      alert("Se a opção de instalação não aparecer, abra o menu do navegador e escolha 'Instalar aplicativo' ou 'Adicionar à tela inicial'.");
+      return;
+    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.hidden = true;
+  });
+}
+
+window.addEventListener("appinstalled", () => {
+  if (installButton) installButton.hidden = true;
+});
+
+})();
+</script>
+</body>
+</html>
